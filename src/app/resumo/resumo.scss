@@ -1,0 +1,31 @@
+.summary-card {
+  max-width: 810px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.summary-card h2 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #3f51b5;
+}
+
+.summary-card p {
+  margin-bottom: 5px;
+}
+
+.summary-card strong {
+  font-weight: 500;
+}
+
+mat-card-actions {
+  gap: 8px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+}
+
+.mat-card-actions button {
+  margin-right: 10px;
+}
+
+

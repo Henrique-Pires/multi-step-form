@@ -1,0 +1,36 @@
+<div class="multi-step-form-container">
+  <mat-horizontal-stepper
+    [linear]="true"
+    #stepper
+    (selectionChange)="onStepChange($event)">
+
+    <mat-step
+      label="Dados Pessoais"
+      [stepControl]="dadosPessoaisFormGroup"
+      [completed]="(currentStep$ | async)! > 1">
+      <app-dados-pessoais></app-dados-pessoais>
+    </mat-step>
+
+    <mat-step
+      label="Informações Residenciais"
+      [stepControl]="informacoesResidenciaisFormGroup"
+      [completed]="(currentStep$ | async)! > 2">
+      <app-informacoes-residenciais></app-informacoes-residenciais>
+    </mat-step>
+
+    <mat-step
+      label="Informações Profissionais"
+      [stepControl]="informacoesProfissionaisFormGroup"
+      [completed]="(currentStep$ | async)! > 3">
+      <app-informacoes-profissionais></app-informacoes-profissionais>
+    </mat-step>
+
+    <mat-step
+      label="Resumo"
+      [stepControl]="resumoFormGroup">
+      <app-resumo></app-resumo>
+    </mat-step>
+
+  </mat-horizontal-stepper>
+</div>
+

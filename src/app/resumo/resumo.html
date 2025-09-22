@@ -1,0 +1,33 @@
+<div id="resumo-content">
+  @if ((formulario$ | async); as formulario) {
+    <mat-card class="summary-card">
+    <mat-card-title>Resumo do Formulário</mat-card-title>
+    <mat-card-content>
+      <h2>Dados Pessoais</h2>
+      <p><strong>Nome Completo:</strong> {{ formulario.dadosPessoais?.nomeCompleto }} <button mat-button color="accent" (click)="editarEtapa(1)">Editar</button></p>
+      <p><strong>Data de Nascimento:</strong> {{ formulario.dadosPessoais?.dataNascimento }}</p>
+      <p><strong>CPF:</strong> {{ formulario.dadosPessoais?.cpf }}</p>
+      <p><strong>Telefone:</strong> {{ formulario.dadosPessoais?.telefone }}</p>
+
+      <h2>Informações Residenciais</h2>
+      <p><strong>CEP:</strong> {{ formulario.informacoesResidenciais?.cep }} <button mat-button color="accent" (click)="editarEtapa(2)">Editar</button></p>
+      <p><strong>Endereço:</strong> {{ formulario.informacoesResidenciais?.endereco }}</p>
+      <p><strong>Bairro:</strong> {{ formulario.informacoesResidenciais?.bairro }}</p>
+      <p><strong>Cidade:</strong> {{ formulario.informacoesResidenciais?.cidade }}</p>
+      <p><strong>Estado:</strong> {{ formulario.informacoesResidenciais?.estado }}</p>
+
+      <h2>Informações Profissionais</h2>
+      <p><strong>Profissão:</strong> {{ formulario.informacoesProfissionais?.profissao }} <button mat-button color="accent" (click)="editarEtapa(3)">Editar</button></p>
+      <p><strong>Empresa:</strong> {{ formulario.informacoesProfissionais?.empresa }}</p>
+      <p><strong>Salário:</strong> {{ formulario.informacoesProfissionais?.salario | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="finalizarCadastro()">Finalizar Cadastro</button>
+      <button mat-raised-button color="accent" (click)="reiniciarFormulario()">Reiniciar Formulário</button>
+      <button mat-raised-button (click)="exportarPdfVisual()">Exportar PDF Visual</button>
+      <button mat-raised-button (click)="exportarPdfEstruturado()">Exportar PDF Estruturado</button>
+    </mat-card-actions>
+    </mat-card>
+  }
+</div>
+

@@ -1,0 +1,44 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+}
+
+/* Estilos globais para responsividade */
+@media (max-width: 768px) {
+  .form-container, .summary-card, .multi-step-form-container {
+    margin: 10px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-container, .summary-card, .multi-step-form-container {
+    margin: 5px;
+    padding: 10px;
+  }
+  .mat-form-field {
+    width: 100%;
+  }
+  .button-row button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+
+

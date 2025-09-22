@@ -1,0 +1,44 @@
+<form [formGroup]="informacoesProfissionaisForm" class="form-container">
+  <mat-form-field appearance="fill">
+    <mat-label>Profissão</mat-label>
+    <input type="text" matInput formControlName="profissao" [matAutocomplete]="auto" required>
+    <mat-autocomplete #auto="matAutocomplete">
+      @for (profissao of profissoesFiltradas | async; track profissao) {
+        <mat-option [value]="profissao">
+          {{profissao}}
+        </mat-option>
+      }
+    </mat-autocomplete>
+    @if (informacoesProfissionaisForm.get('profissao')?.invalid) {
+      <mat-error>{{ getErrorMessage('profissao') }}</mat-error>
+    }
+  </mat-form-field>
+
+  @if (sugestaoSalario) {
+    <div class="salary-suggestion">
+      {{ sugestaoSalario }}
+    </div>
+  }
+
+  <mat-form-field appearance="fill">
+    <mat-label>Empresa</mat-label>
+    <input matInput formControlName="empresa" required>
+    @if (informacoesProfissionaisForm.get('empresa')?.invalid) {
+      <mat-error>{{ getErrorMessage('empresa') }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Salário</mat-label>
+    <input matInput formControlName="salario" mask="separator.2" thousandSeparator="." decimalMarker="," prefix="R$ " required>
+    @if (informacoesProfissionaisForm.get('salario')?.invalid) {
+      <mat-error>{{ getErrorMessage('salario') }}</mat-error>
+    }
+  </mat-form-field>
+
+  <div class="button-row">
+    <button mat-raised-button color="warn" (click)="previousStep()">Anterior</button>
+    <button mat-raised-button color="primary" (click)="nextStep()" [disabled]="informacoesProfissionaisForm.invalid">Próximo</button>
+  </div>
+</form>
+

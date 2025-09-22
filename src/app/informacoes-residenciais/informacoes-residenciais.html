@@ -1,0 +1,50 @@
+<form [formGroup]="informacoesResidenciaisForm" class="form-container">
+  <mat-form-field appearance="fill">
+    <mat-label>CEP</mat-label>
+    <input matInput formControlName="cep" mask="00000-000" required>
+    @if (informacoesResidenciaisForm.get('cep')?.invalid) {
+      <mat-error>{{ getErrorMessage('cep') }}</mat-error>
+    }
+    @if (cepLoading) {
+      <mat-spinner matSuffix diameter="20"></mat-spinner>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Endereço</mat-label>
+    <input matInput formControlName="endereco" required>
+    @if (informacoesResidenciaisForm.get('endereco')?.invalid) {
+      <mat-error>{{ getErrorMessage('endereco') }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Bairro</mat-label>
+    <input matInput formControlName="bairro" required>
+    @if (informacoesResidenciaisForm.get('bairro')?.invalid) {
+      <mat-error>{{ getErrorMessage('bairro') }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Cidade</mat-label>
+    <input matInput formControlName="cidade" required>
+    @if (informacoesResidenciaisForm.get('cidade')?.invalid) {
+      <mat-error>{{ getErrorMessage('cidade') }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Estado (UF)</mat-label>
+    <input matInput formControlName="estado" required>
+    @if (informacoesResidenciaisForm.get('estado')?.invalid) {
+      <mat-error>{{ getErrorMessage('estado') }}</mat-error>
+    }
+  </mat-form-field>
+
+  <div class="button-row">
+    <button mat-raised-button color="warn" (click)="previousStep()">Anterior</button>
+    <button mat-raised-button color="primary" (click)="nextStep()" [disabled]="informacoesResidenciaisForm.invalid || cepLoading">Próximo</button>
+  </div>
+</form>
+

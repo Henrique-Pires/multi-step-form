@@ -1,0 +1,18 @@
+.multi-step-form-container {
+  padding: 20px;
+  max-width: 860px;
+  margin: 20px auto;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+mat-horizontal-stepper {
+  width: 100%;
+}
+
+.mat-stepper-horizontal-content {
+  padding: 20px 0;
+}
+
+
